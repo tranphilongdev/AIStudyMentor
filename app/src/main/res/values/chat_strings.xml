@@ -1,0 +1,12 @@
+<resources>
+    <string name="chat_new">"New chat"</string>
+    <string name="chat_history">"History"</string>
+    <string name="chat_server">"Connection"</string>
+    <string name="chat_question">"Type a question or attach an image…"</string>
+    <string name="chat_send">"Send"</string>
+    <string name="chat_attach">"Attach image"</string>
+    <string name="chat_remove_image">"Remove image"</string>
+    <string name="chat_retry">"Resend"</string>
+    <string name="chat_image_preview">"Selected question image"</string>
+    <string name="chat_title">"Chat with AI"</string>
+</resources>

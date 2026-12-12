@@ -1,0 +1,11 @@
+<resources>
+    <string name="library_importing_chats">Đang thêm câu hỏi đã có lời giải từ lịch sử chat…</string>
+    <string name="library_saving">Đang đồng bộ nội dung %1$d/%2$d…</string>
+    <string name="library_offline_content">Đang hiển thị nội dung đã lưu trên thiết bị. Kết nối mạng và bấm tải thư viện để đồng bộ tiếp.</string>
+    <string name="library_changes_offline">Đã lưu thay đổi trên thiết bị. Mở Thư viện khi có mạng để đồng bộ.</string>
+    <string name="library_auto_saved">Câu trả lời AI thành công được tự lưu tại đây. Hãy bắt đầu chat hoặc kết nối mạng để đồng bộ hội thoại cũ.</string>
+    <string name="library_change_subject">Đổi môn học</string>
+    <string name="library_image_unavailable">Ảnh đề bài này chưa được lưu trên thiết bị.</string>
+    <string name="library_note_heading">Ghi chú đã lưu</string>
+    <string name="library_saved">Đã lưu vào Thư viện.</string>
+</resources>

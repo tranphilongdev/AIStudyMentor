@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/mentor_white">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/newChat" style="@style/MentorOutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/chat_new" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/history" style="@style/MentorOutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginHorizontal="6dp" android:text="@string/chat_history" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/server" style="@style/MentorOutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/chat_server" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:id="@+id/messages" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical" />
+    </androidx.core.widget.NestedScrollView>
+    <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:textSize="13sp" android:textColor="@color/mentor_muted" android:accessibilityLiveRegion="polite" />
+    <LinearLayout android:id="@+id/imagePanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:visibility="gone">
+        <ImageView android:id="@+id/preview" android:layout_width="120dp" android:layout_height="90dp" android:scaleType="fitCenter" android:contentDescription="@string/chat_image_preview" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/removeImage" style="@style/MentorOutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chat_remove_image" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/retry" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:visibility="gone" android:text="@string/chat_retry" />
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:hint="@string/chat_question" style="@style/MentorInput">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/question" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine|textCapSentences" android:minLines="1" android:maxLines="4" android:maxLength="8000" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:paddingBottom="8dp" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/attach" style="@style/MentorOutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chat_attach" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/send" style="@style/MentorButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="@string/chat_send" />
+    </LinearLayout>
+</LinearLayout>

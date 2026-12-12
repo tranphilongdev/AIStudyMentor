@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/mentor_white">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_42" android:textSize="28sp" android:textColor="@color/mentor_ink" android:layout_marginBottom="12dp" android:fontFamily="sans-serif-medium" android:layout_marginTop="12dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/library_auto_saved" android:textSize="14sp" android:textColor="@color/mentor_muted" android:layout_marginBottom="12dp" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/searchLayout" style="@style/MentorInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/mentor_43" app:endIconMode="none">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.chip.ChipGroup android:id="@+id/filters" android:layout_width="match_parent" android:layout_height="wrap_content" app:chipSpacingHorizontal="8dp" app:chipSpacingVertical="6dp" android:layout_marginBottom="16dp" />
+        <TextView android:id="@+id/scope" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_44" android:textSize="13sp" android:layout_marginBottom="12dp" android:textColor="@color/mentor_muted" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/syncAll" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_78" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/cancelSync" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_79" />
+        <TextView android:id="@+id/syncStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_80" android:textSize="14sp" android:textColor="@color/mentor_ink" android:layout_marginBottom="12dp" />
+        <LinearLayout android:id="@+id/items" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/loadMore" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_45" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/ask" style="@style/MentorButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_46" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/mentor_white">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_59" android:textSize="28sp" android:textColor="@color/mentor_ink" android:layout_marginBottom="12dp" android:fontFamily="sans-serif-medium" android:layout_marginTop="12dp" />
+        <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_60" android:textSize="18sp" android:textColor="@color/mentor_ink" android:layout_marginBottom="12dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/edit" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_61" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/refresh" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_62" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings" android:textSize="20sp" android:textColor="@color/mentor_ink" android:layout_marginTop="16dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/language" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/language" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_63" android:textSize="20sp" android:textColor="@color/mentor_ink" android:layout_marginBottom="12dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/notifications" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_64" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/reminders" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/mentor_65" android:checked="false" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/push" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_66" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/reminderTime" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_85" />
+        <TextView android:id="@+id/reminderStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_86" android:textSize="14sp" android:textColor="@color/mentor_ink" android:layout_marginBottom="12dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/previewReminder" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_87" />
+        <LinearLayout android:id="@+id/inbox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_67" android:textSize="20sp" android:textColor="@color/mentor_ink" android:layout_marginBottom="12dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_68" android:textSize="14sp" android:layout_marginBottom="12dp" android:textColor="@color/mentor_muted" />
+        <TextView android:id="@+id/appVersion" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/mentor_muted" android:layout_marginBottom="12dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/logout" style="@style/MentorOutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mentor_69" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

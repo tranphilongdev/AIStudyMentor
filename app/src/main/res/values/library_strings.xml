@@ -1,0 +1,11 @@
+<resources>
+    <string name="library_importing_chats">Adding answered questions from your chat history…</string>
+    <string name="library_saving">Syncing saved item %1$d/%2$d…</string>
+    <string name="library_offline_content">Showing content saved on this device. Connect and tap Download to finish syncing.</string>
+    <string name="library_changes_offline">Changes saved on this device. Open Library when online to sync them.</string>
+    <string name="library_auto_saved">Successful AI replies are saved here automatically. Start a chat or connect to sync earlier conversations.</string>
+    <string name="library_change_subject">Change subject</string>
+    <string name="library_image_unavailable">This question image is not stored on this device.</string>
+    <string name="library_note_heading">Saved note</string>
+    <string name="library_saved">Saved to Library.</string>
+</resources>

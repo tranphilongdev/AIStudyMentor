@@ -1,0 +1,4 @@
+{
+  "auth":{"providers":{"emailPassword":true}},
+  "firestore":{"rules":"firestore.free.rules","indexes":"firestore.indexes.json"}
+}

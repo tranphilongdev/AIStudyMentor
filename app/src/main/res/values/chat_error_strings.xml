@@ -1,0 +1,18 @@
+<resources>
+    <string name="chat_error_profile">Sign in and complete your learning profile before chatting.</string>
+    <string name="chat_error_budget">The AI server has reached its API usage limit. Check the server account.</string>
+    <string name="chat_error_rate">The AI request limit has been reached. Wait a moment and try again.</string>
+    <string name="chat_error_key">AI authentication failed. Check the API key and project permissions on the server.</string>
+    <string name="chat_error_model">The AI model is unavailable for this project. Check the server configuration.</string>
+    <string name="chat_error_timeout">AI did not respond in time. Check your connection before trying again.</string>
+    <string name="chat_error_input">Unable to process this question or image. Check the content and try again.</string>
+    <string name="chat_error_content">AI cannot answer this content. Rephrase your study question.</string>
+    <string name="chat_error_empty">AI did not return a complete answer. Shorten your question or split it into parts.</string>
+    <string name="chat_error_connection">Unable to reach the AI provider. Check the server Internet connection.</string>
+    <string name="chat_error_size">The image or message is too large. Choose a smaller image.</string>
+    <string name="chat_error_conflict">This retry does not match the original message. Send a new message.</string>
+    <string name="chat_error_busy">The server is busy. Please try again later.</string>
+    <string name="chat_error_endpoint">Chat endpoint not found. Check the server address.</string>
+    <string name="api_error_quota">The request limit has been reached. Please try again later.</string>
+    <string name="api_error_permission">You do not have permission to perform this action.</string>
+</resources>

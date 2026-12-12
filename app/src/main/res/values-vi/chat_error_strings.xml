@@ -1,0 +1,18 @@
+<resources>
+    <string name="chat_error_profile">Hãy đăng nhập và hoàn tất hồ sơ học tập trước khi chat.</string>
+    <string name="chat_error_budget">Máy chủ AI đã chạm hạn mức API. Hãy kiểm tra tài khoản trên máy chủ.</string>
+    <string name="chat_error_rate">Đã chạm hạn mức yêu cầu AI. Hãy chờ một lúc rồi thử lại.</string>
+    <string name="chat_error_key">Chưa xác thực được AI. Hãy kiểm tra khóa API và quyền dự án trên máy chủ.</string>
+    <string name="chat_error_model">Model AI chưa khả dụng cho dự án này. Hãy kiểm tra cấu hình máy chủ.</string>
+    <string name="chat_error_timeout">AI chưa trả lời kịp. Hãy kiểm tra kết nối trước khi thử lại.</string>
+    <string name="chat_error_input">Chưa xử lý được câu hỏi hoặc ảnh. Hãy kiểm tra nội dung và thử lại.</string>
+    <string name="chat_error_content">AI chưa thể trả lời nội dung này. Hãy diễn đạt lại câu hỏi học tập.</string>
+    <string name="chat_error_empty">AI chưa trả về lời giải hoàn chỉnh. Hãy rút gọn hoặc chia câu hỏi thành từng phần.</string>
+    <string name="chat_error_connection">Chưa kết nối được nhà cung cấp AI. Hãy kiểm tra Internet của máy chủ.</string>
+    <string name="chat_error_size">Ảnh hoặc nội dung quá lớn. Hãy chọn ảnh nhỏ hơn.</string>
+    <string name="chat_error_conflict">Lượt gửi lại chưa khớp nội dung cũ. Hãy gửi một tin nhắn mới.</string>
+    <string name="chat_error_busy">Máy chủ đang bận. Hãy thử lại sau.</string>
+    <string name="chat_error_endpoint">Không tìm thấy đường dẫn chat. Hãy kiểm tra địa chỉ máy chủ.</string>
+    <string name="api_error_quota">Đã chạm hạn mức yêu cầu. Hãy thử lại sau.</string>
+    <string name="api_error_permission">Bạn không có quyền thực hiện thao tác này.</string>
+</resources>

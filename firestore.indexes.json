@@ -1,0 +1,7 @@
+{"indexes":[
+ {"collectionGroup":"questions","queryScope":"COLLECTION","fields":[{"fieldPath":"subject","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]},
+ {"collectionGroup":"userDirectory","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"createdAt","order":"ASCENDING"}]},
+ {"collectionGroup":"userDirectory","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"lastActiveAt","order":"ASCENDING"}]},
+ {"collectionGroup":"userDirectory","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"nameKey","order":"ASCENDING"}]},
+ {"collectionGroup":"userDirectory","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"emailKey","order":"ASCENDING"}]}
+],"fieldOverrides":[]}

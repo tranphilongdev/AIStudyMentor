@@ -1,0 +1,8 @@
+<resources>
+    <string name="language">Language</string>
+    <string name="language_short" translatable="false">EN / VI</string>
+    <string name="language_selected">Language · %1$s</string>
+    <string name="choose_language">Choose app language</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_vietnamese" translatable="false">Tiếng Việt</string>
+</resources>

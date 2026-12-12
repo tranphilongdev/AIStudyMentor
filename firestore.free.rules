@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Spark cloud prototype: users/{uid} contains only learning preferences.
+    // notes/{uuid}: owner-maintained text, subject, createdAt, bookmark, source.
+    // source=user_note is a plain note; source=chat_transcript also has answer
+    // (1..16000 chars), conversationId, imageId (UUID or empty), hasImage and
+    // answeredAt (client display time). These archives are NOT trusted AI grades.
+    // Only subject/bookmark metadata may change after creation. No quiz/role writes.
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function validProfile(d) {
+      return d.keys().hasAll(['displayName','educationLevel','explanationStyle','subjects','onboardingCompleted','createdAt'])
+        && d.keys().hasOnly(['displayName','educationLevel','explanationStyle','subjects','onboardingCompleted','createdAt'])
+        && d.displayName is string && d.displayName.size() > 0 && d.displayName.size() <= 80
+        && d.educationLevel in ['MIDDLE_SCHOOL','HIGH_SCHOOL','UNIVERSITY']
+        && d.explanationStyle in ['CONCISE','DETAILED','STEP_BY_STEP']
+        && d.subjects is list && d.subjects.size() <= 11
+        && d.subjects.hasOnly(['MATHEMATICS','PHYSICS','CHEMISTRY','BIOLOGY','HISTORY','GEOGRAPHY','LITERATURE','ENGLISH','COMPUTER_SCIENCE','ECONOMICS','OTHER'])
+        && d.onboardingCompleted is bool && (!d.onboardingCompleted || d.subjects.size() > 0)
+        && d.createdAt is timestamp;
+    }
+    function validNote(d) {
+      return d.keys().hasAll(['text','subject','createdAt','bookmarked','source'])
+        && d.text is string && d.text.size() <= 8000
+        && d.subject in ['MATHEMATICS','PHYSICS','CHEMISTRY','BIOLOGY','HISTORY','GEOGRAPHY','LITERATURE','ENGLISH','COMPUTER_SCIENCE','ECONOMICS','OTHER']
+        && d.createdAt is timestamp && d.bookmarked is bool
+        && ((d.source == 'user_note' && d.text.size() > 0
+          && d.keys().hasOnly(['text','subject','createdAt','bookmarked','source']))
+        || (d.source == 'chat_transcript'
+          && d.keys().hasAll(['answer','conversationId','imageId','hasImage','answeredAt'])
+          && d.keys().hasOnly(['text','subject','createdAt','bookmarked','source','answer','conversationId','imageId','hasImage','answeredAt'])
+          && d.answer is string && d.answer.size() > 0 && d.answer.size() <= 16000
+          && d.conversationId is string && d.conversationId.matches('[0-9a-fA-F-]{36}')
+          && d.imageId is string && (d.imageId == '' || d.imageId.matches('[0-9a-fA-F-]{36}'))
+          && d.hasImage is bool && (d.text.size() > 0 || d.hasImage)
+          && (d.hasImage || d.imageId == '')
+          && d.answeredAt is int && d.answeredAt >= 0 && d.answeredAt < 4102444800000));
+    }
+    // Chat documents are private, owner-maintained transcripts, not trusted scores/quiz results.
+    // Images stay in encrypted device storage and are not uploaded to Firebase Storage.
+    function validChat(d) {
+      return d.keys().hasAll(['title','createdAt','updatedAt']) && d.keys().hasOnly(['title','createdAt','updatedAt'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 80
+        && d.createdAt is timestamp && d.updatedAt is timestamp;
+    }
+    function validMessage(d) {
+      return d.keys().hasAll(['role','text','status','hasImage','source','createdAt','error','sequence'])
+        && d.keys().hasOnly(['role','text','status','hasImage','source','createdAt','error','sequence'])
+        && d.role in ['user','assistant'] && d.text is string && d.text.size() <= 16000
+        && d.status in ['sending','complete','failed'] && d.hasImage is bool
+        && d.source == 'chat_transcript' && d.createdAt is timestamp
+        && d.error is string && d.error.size() <= 500
+        && d.sequence is int && d.sequence >= 0 && d.sequence < 1000000
+        && (d.text.size() > 0 || (d.role == 'user' && d.hasImage))
+        && (d.role != 'assistant' || (!d.hasImage && d.status == 'complete'));
+    }
+    match /users/{uid} {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && validProfile(request.resource.data) && request.resource.data.createdAt == request.time;
+      allow update: if owner(uid) && validProfile(request.resource.data) && request.resource.data.createdAt == resource.data.createdAt;
+      allow list, delete: if false;
+      match /notes/{id} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && id.matches('[0-9a-fA-F-]{36}') && validNote(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && (request.resource.data.source == 'chat_transcript' || request.resource.data.bookmarked == false);
+        allow update: if owner(uid) && validNote(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookmarked','subject']);
+        allow delete: if false;
+      }
+      match /chats/{chatId} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && chatId.matches('[0-9a-fA-F-]{36}') && validChat(request.resource.data)
+          && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+        allow update: if owner(uid) && validChat(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time;
+        allow delete: if false;
+        match /messages/{messageId} {
+          allow read: if owner(uid);
+          allow create: if owner(uid) && messageId.matches('[0-9a-fA-F-]{36}') && validMessage(request.resource.data)
+            && request.resource.data.createdAt == request.time;
+          allow update: if owner(uid) && validMessage(request.resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','error']);
+          allow delete: if false;
+        }
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

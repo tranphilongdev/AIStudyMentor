@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Local Standard emulator prototype. Cloud edition/region must be verified before deployment.
+    // users: owner profile; questions/requests/quizAttempts/progress/inbox: owner read projections.
+    // accounts, quota, cache, quizKeys, grants, audit and metrics: backend-only.
+    // All mutations are callable APIs with server validation and ownership checks.
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function activeOwner(uid) {
+      return owner(uid) && exists(/databases/$(database)/documents/accounts/$(uid))
+        && get(/databases/$(database)/documents/accounts/$(uid)).data.status == 'active';
+    }
+    match /users/{uid} {
+      allow get: if activeOwner(uid);
+      allow list, create, update, delete: if false;
+      match /questions/{id} { allow read: if activeOwner(uid); allow write: if false; }
+      match /requests/{id} { allow read: if activeOwner(uid); allow write: if false; }
+      match /quizAttempts/{id} { allow read: if activeOwner(uid); allow write: if false; }
+      match /progress/{id} { allow read: if activeOwner(uid); allow write: if false; }
+      match /inbox/{id} { allow read: if activeOwner(uid); allow write: if false; }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

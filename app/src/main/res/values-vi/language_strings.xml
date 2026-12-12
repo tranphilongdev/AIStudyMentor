@@ -1,0 +1,5 @@
+<resources>
+    <string name="language">Ngôn ngữ</string>
+    <string name="language_selected">Ngôn ngữ · %1$s</string>
+    <string name="choose_language">Chọn ngôn ngữ ứng dụng</string>
+</resources>

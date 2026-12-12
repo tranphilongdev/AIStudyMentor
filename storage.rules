@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && firestore.get(/databases/(default)/documents/accounts/$(uid)).data.status == 'active';
+    }
+    match /private/{uid}/questions/{requestId}/{imageId} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && resource == null && requestId.matches('[0-9a-fA-F-]{36}')
+        && request.resource.size > 0 && request.resource.size <= 4 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow update: if false;
+      // Deletes must be performed by an owner-authorized backend workflow.
+      // Denying client delete also prevents delete+create from replacing a frozen image.
+      allow delete: if false;
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

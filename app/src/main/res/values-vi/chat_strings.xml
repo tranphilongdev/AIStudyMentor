@@ -1,0 +1,12 @@
+<resources>
+    <string name="chat_new">"Chat mới"</string>
+    <string name="chat_history">"Lịch sử"</string>
+    <string name="chat_server">"Kết nối"</string>
+    <string name="chat_question">"Nhập câu hỏi hoặc thêm ảnh đề bài…"</string>
+    <string name="chat_send">"Gửi"</string>
+    <string name="chat_attach">"Thêm ảnh"</string>
+    <string name="chat_remove_image">"Bỏ ảnh"</string>
+    <string name="chat_retry">"Gửi lại"</string>
+    <string name="chat_image_preview">"Ảnh đề bài đã chọn"</string>
+    <string name="chat_title">"Chat với AI"</string>
+</resources>
